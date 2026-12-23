@@ -7,9 +7,12 @@ block main
       input(type="text" name="username")
     label Password
       input(type="password" name="password")
+    button Login
+
+    hr
+
     button(type="button" popovertarget="forgot-password") Forgot your password?
     div#forgot-password(popover) #{forgotPasswordHelp}
-    button Login
-    p Don't have an account?
-      button(type="button" popovertarget="request-account") Request one
-      div#request-account(popover) #{requestAccountHelp}
+
+    button(type="button" popovertarget="request-account") Create an account
+    div#request-account(popover) #{requestAccountHelp}
