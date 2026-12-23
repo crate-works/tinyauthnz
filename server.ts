@@ -49,6 +49,7 @@ app.use(cors());
 app.use(async function (ctx, next) {
   ctx.state = {
     session: ctx.session,
+    currentPath: ctx.path,
   };
   return next();
 });

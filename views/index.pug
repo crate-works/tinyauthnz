@@ -10,17 +10,17 @@ html(lang='en')
     link(rel='stylesheet' href='/css/index.css')
   body
     header(role="banner")
-      .title: a(href="/") License manager
+      .title: a(href="/" aria-current=(currentPath === '/' ? 'page' : false)) License manager
       nav(aria-label="License & authorisation manager")
         ul(role="menubar" aria-label="License & authorisation manager")
-          li(role="none"): a(role="menuitem" href="/users") Users
-          li(role="none"): a(role="menuitem" href="/licenses") Licenses
+          li(role="none"): a(role="menuitem" href="/users" aria-current=(currentPath && currentPath.startsWith('/users') ? 'page' : false)) Users
+          li(role="none"): a(role="menuitem" href="/licenses" aria-current=(currentPath && currentPath.startsWith('/licenses') ? 'page' : false)) Licenses
           if session && session.currentUser
             //- TODO: this is invisible to screenreaders
             li(role="menuitem")= session.currentUser.full_name
-            li(role="none"): a(role="menuitem" href="/logout") Logout
+            li(role="none"): a(role="menuitem" href="/logout" aria-current=(currentPath === '/logout' ? 'page' : false)) Logout
           else
-            li(role="none"): a(role="menuitem" href="/login") Login
+            li(role="none"): a(role="menuitem" href="/login" aria-current=(currentPath === '/login' ? 'page' : false)) Login
     main
       block main
     //- TODO: remove footer?
