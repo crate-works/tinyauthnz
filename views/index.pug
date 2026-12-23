@@ -8,6 +8,8 @@ html(lang='en')
     block head
       title #{title ? `${title} • ` : ""}#{appNameShort}
     link(rel='stylesheet' href='/css/index.css')
+    //- theme overrides, must come after index.css
+    link(rel='stylesheet' href='/css/theme.ards.css')
   body
     header(role="banner")
       if session && session.currentUser && session.currentUser.is_admin
