@@ -48,11 +48,19 @@ export default {
       redirect_uris: [
         "http://localhost:8080/oauth/callback",
       ],
-      response_types: ["code", "id_token", "code id_token"],
+      response_types: ["code"],
       grant_types: ["authorization_code", "refresh_token"],
       token_endpoint_auth_method: "client_secret_basic",
       claims_supported: [ ]
     },
+    {
+      client_id: "oni",
+      redirect_uris: ["http://localhost:5173/auth/callback"],
+      post_logout_redirect_uris: ["http://localhost:5173/"],
+      response_types: ["code"],
+      grant_types: ["authorization_code", "refresh_token"],
+      token_endpoint_auth_method: "none",
+    },    
   ],
   // claims: {
   //   openid: ['sub']

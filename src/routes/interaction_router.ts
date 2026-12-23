@@ -4,8 +4,9 @@ import * as z from "zod";
 import Application, { ApplicationType } from "../Application";
 import License, { LicenseType } from "../License";
 import User, { UserType } from "../User";
-import { body } from "./util"
+import { body, LoginReq } from "./util"
 import { provider } from "../oidc_provider";
+import assert from "assert";
 
 const interactionRouter = new Router()
 interactionRouter.get("/interaction/:uid", async function (ctx, next) {
