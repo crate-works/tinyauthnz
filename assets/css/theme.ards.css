@@ -1,0 +1,107 @@
+/*
+ * ARDS theme: colours, thick yellow heading lines, and the torn section on the
+ * login pages.
+ * Loaded last, after index.css and style.css.
+ */
+
+:root {
+  --yellow: #f0c057;
+  --yellow-dark: #efb94e;
+  --yellow-pale: #fffac6;
+  --brown: #782a26;
+  --ink: #1d000d;
+  --page: #f4f4f4;
+  --line: #d9c3c1;
+
+  /* used by style.css */
+  --panel-shadow: rgb(29 0 13 / 12%);
+  --popover-shadow: rgb(29 0 13 / 25%);
+}
+
+/* Text */
+body {
+  color: var(--ink);
+  background-color: var(--page);
+}
+
+a {
+  color: inherit;
+}
+a:hover {
+  color: var(--brown);
+}
+
+h2::after {
+  border-color: var(--brown);
+}
+
+hr {
+  border-color: var(--line);
+}
+
+/* Buttons */
+button {
+  color: var(--ink);
+  border: 1px solid;
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+}
+button:hover {
+  background-color: var(--yellow-dark);
+  border-color: var(--brown);
+}
+/* secondary buttons, e.g. "Forgot your password?" */
+form > button[type="button"] {
+  background-color: white;
+  border-color: var(--brown);
+}
+form > button[type="button"]:hover {
+  background-color: var(--yellow-pale);
+}
+
+:focus-visible {
+  outline-color: var(--brown);
+}
+
+/* Header, panel and popovers */
+header {
+  background-color: white;
+  border-bottom: 6px solid var(--yellow);
+}
+
+main {
+  background-color: white;
+}
+
+[popover] {
+  border-color: var(--line);
+}
+
+/* Login pages (the ones with a password field) */
+main:has(input[type="password"]) > h1 {
+  border-bottom: 6px solid var(--yellow);
+}
+/* torn brown section at the bottom of the panel, edge to edge */
+main:has(input[type="password"]) {
+  padding-bottom: 0;
+}
+main:has(input[type="password"])::after {
+  content: "";
+  display: block;
+  height: 5rem;
+  margin: var(--panel-padding) calc(-1 * var(--panel-padding)) 0;
+  background: url("/images/brown-torn-top.png") top / max(100%, 40rem) auto
+    no-repeat;
+}
+
+/* Tables */
+th,
+td {
+  border-color: var(--line);
+}
+
+/* Forms */
+label input,
+label textarea {
+  border-color: var(--brown);
+}
