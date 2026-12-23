@@ -6,6 +6,7 @@ import session from "koa-session";
 import cors from "@koa/cors";
 import views from "@ladjs/koa-views";
 
+import config from "./src/config";
 import router from "./src/routes";
 
 import { provider } from "./src/oidc_provider"
@@ -50,6 +51,8 @@ app.use(async function (ctx, next) {
   ctx.state = {
     session: ctx.session,
     currentPath: ctx.path,
+    appName: config.appName,
+    appNameShort: config.appNameShort,
   };
   return next();
 });
