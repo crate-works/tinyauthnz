@@ -1,4 +1,11 @@
 extend index
 
 block main
-  h1 License & authorisation manager
+  h1= appName
+  p.
+    Welcome to the #{appName}. 
+    This is a simple web application that allows you to manage licenses and users. 
+    You can view, create, edit, and delete licenses and users.
+  
+  if !session || !session.currentUser
+    a(href="/login") Login

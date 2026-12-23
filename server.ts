@@ -9,6 +9,7 @@ import views from "@ladjs/koa-views";
 import readline from "node:readline/promises";
 import fs from "node:fs";
 
+import config from "./src/config";
 import router from "./src/routes";
 import { provider } from "./src/oidc_provider";
 import { database, migrate, seed } from "./src/database";
@@ -44,6 +45,8 @@ app.use(async function (ctx, next) {
   ctx.state = {
     session: ctx.session,
     currentPath: ctx.path,
+    appName: config.appName,
+    appNameShort: config.appNameShort,
   };
   return next();
 });
