@@ -41,6 +41,10 @@ nav ul {
   list-style: none;
 }
 
+header a[aria-current="page"] {
+  font-weight: bold;
+}
+
 label textarea {
   display: block;
 }
