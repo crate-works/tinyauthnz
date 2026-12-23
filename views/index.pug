@@ -6,21 +6,20 @@ html(lang='en')
     meta(charset='utf-8')
     meta(name='viewport' content='width=device-width, initial-scale=1')
     block head
-      title #{title ? `${title} • ` : ""}License manager
+      title #{title ? `${title} • ` : ""}#{appNameShort}
     link(rel='stylesheet' href='/css/index.css')
+    link(rel='stylesheet' href='/css/style.css')
   body
     header(role="banner")
-      .title: a(href="/") License manager
-      nav(aria-label="License & authorisation manager")
-        ul(role="menubar" aria-label="License & authorisation manager")
-          li(role="none"): a(role="menuitem" href="/users") Users
-          li(role="none"): a(role="menuitem" href="/licenses") Licenses
-          if session && session.currentUser
+      if session && session.currentUser && session.currentUser.is_admin
+        .title: a(href="/" aria-current=(currentPath === '/' ? 'page' : false))= appNameShort
+        nav(aria-label=appName)
+          ul(role="menubar" aria-label=appName)
+            li(role="none"): a(role="menuitem" href="/users" aria-current=(currentPath && currentPath.startsWith('/users') ? 'page' : false)) Users
+            li(role="none"): a(role="menuitem" href="/licenses" aria-current=(currentPath && currentPath.startsWith('/licenses') ? 'page' : false)) Licenses
             //- TODO: this is invisible to screenreaders
             li(role="menuitem")= session.currentUser.full_name
-            li(role="none"): a(role="menuitem" href="/logout") Logout
-          else
-            li(role="none"): a(role="menuitem" href="/login") Login
+            li(role="none"): a(role="menuitem" href="/logout" aria-current=(currentPath === '/logout' ? 'page' : false)) Logout
     main
       block main
     //- TODO: remove footer?
